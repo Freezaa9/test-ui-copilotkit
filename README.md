@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CopilotKit Agent MVP UI
 
-## Getting Started
+This is a Next.js frontend application connected to your CopilotKit backend agent.
 
-First, run the development server:
+## Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1.  **Node.js**: You need Node.js installed to run this project.
+    -   Download and install from: [https://nodejs.org/](https://nodejs.org/) (LTS version recommended).
+    -   Verify installation by running `node -v` and `npm -v` in your terminal.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2.  **Running Agent**: Ensure your backend agent is running and accessible at `http://0.0.0.0:8001`.
+    -   This project is configured to talk to `http://0.0.0.0:8001/copilotkit`.
+    -   If your agent uses a different endpoint (e.g., just `/` or `/api/copilot`), you will need to update `app/layout.tsx`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1.  Open a terminal in this project directory.
+2.  Install the dependencies:
+    ```bash
+    npm install
+    ```
 
-## Learn More
+## Running the Project
 
-To learn more about Next.js, take a look at the following resources:
+1.  Start the development server:
+    ```bash
+    npm run dev
+    ```
+2.  Open your browser and navigate to [http://localhost:3000](http://localhost:3000).
+3.  You should see the "CopilotKit Agent MVP" page and a sidebar on the right.
+4.  Type a message in the chat sidebar to interact with your agent.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Troubleshooting
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   **Connection Errors**: If the chat says it cannot connect:
+    -   Check if your agent is running.
+    -   Check the browser console (Right-click -> Inspect -> Console) for network errors.
+    -   Verify the `runtimeUrl` in `app/layout.tsx`. If your agent exposes `http://0.0.0.0:8001/openapi.json`, it's likely the runtime endpoint is `http://0.0.0.0:8001/copilotkit` (default for Python SDK) or similar.
+-   **Port Conflicts**: If port 3000 is busy, `npm run dev` might start on 3001. Check the terminal output.
